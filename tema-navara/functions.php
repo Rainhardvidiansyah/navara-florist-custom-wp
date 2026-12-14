@@ -1,0 +1,62 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+// Nomor WhatsApp toko (ganti dengan nomor asli)
+define( 'TN_WA_NUMBER', '62XXXXXXXXXX' );
+
+function tn_wa_link( $pesan = 'Halo Navara Florist, saya ingin memesan bunga.' ) {
+    return 'https://wa.me/' . TN_WA_NUMBER . '?text=' . rawurlencode( $pesan );
+}
+
+function tn_setup() {
+    add_theme_support( 'title-tag' );
+    add_theme_support( 'post-thumbnails' );
+    add_theme_support( 'custom-logo', [ 'height' => 80, 'width' => 240, 'flex-width' => true ] );
+    add_theme_support( 'html5', [ 'search-form', 'gallery', 'caption', 'style', 'script' ] );
+    register_nav_menus( [ 'utama' => 'Menu Utama' ] );
+}
+add_action( 'after_setup_theme', 'tn_setup' );
+
+function tn_assets() {
+    wp_enqueue_style(
+        'tn-fonts',
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap',
+        [],
+        null
+    );
+    wp_enqueue_style( 'tn-style', get_stylesheet_uri(), [ 'tn-fonts' ], wp_get_theme()->get( 'Version' ) );
+    wp_enqueue_script(
+        'tn-main',
+        get_template_directory_uri() . '/assets/js/main.js',
+        [],
+        wp_get_theme()->get( 'Version' ),
+        [ 'strategy' => 'defer', 'in_footer' => true ]
+    );
+}
+add_action( 'wp_enqueue_scripts', 'tn_assets' );
+
+// Percepat pemuatan Google Fonts
+function tn_resource_hints( $urls, $relation ) {
+    if ( 'preconnect' === $relation ) {
+        $urls[] = 'https://fonts.googleapis.com';
+        $urls[] = [ 'href' => 'https://fonts.gstatic.com', 'crossorigin' ];
+    }
+    return $urls;
+}
+add_filter( 'wp_resource_hints', 'tn_resource_hints', 10, 2 );
+
+
+
+
+// Data toko (ganti dengan data asli)
+define( 'TN_ALAMAT', '[Alamat lengkap toko]' );
+define( 'TN_JAM', 'Setiap hari, 08.00 - 20.00 WIB' );
+
+
+// Artikel
+// Ukuran gambar kartu artikel
+add_image_size( 'kartu', 640, 400, true );
+
+// Ringkasan lebih pendek
+add_filter( 'excerpt_length', function () { return 24; } );
+add_filter( 'excerpt_more', function () { return '…'; } );

@@ -1,0 +1,229 @@
+/*
+Theme Name: Tema Navara
+Author: Nama Anda
+Version: 1.1
+Text Domain: tema-navara
+*/
+
+/* ===== Variabel desain ===== */
+:root {
+    --cream: #faf6ef;
+    --paper: #ffffff;
+    --sage: #6b7f65;
+    --sage-dark: #46563f;
+    --blush: #e8c9c1;
+    --ink: #2b2a27;
+    --muted: #6f6b63;
+    --line: #e7dfd2;
+
+    --font-head: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+    --radius: 10px;
+    --container: 1140px;
+}
+
+/* ===== Dasar ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--sage-dark); }
+h1, h2, h3 { font-family: var(--font-head); font-weight: 600; line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 10px; top: 10px; background: #fff; padding: 8px 12px; z-index: 100; }
+
+/* ===== Tombol ===== */
+.btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: var(--sage-dark);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    border: 2px solid var(--sage-dark);
+    transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--sage); border-color: var(--sage); }
+.btn--ghost { background: transparent; color: var(--sage-dark); }
+.btn--ghost:hover { background: var(--sage-dark); color: #fff; }
+
+/* ===== Header ===== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 246, 239, .96);
+    border-bottom: 1px solid var(--line);
+}
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 72px;
+}
+.site-brand {
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+.site-brand img { max-height: 48px; width: auto; }
+
+.nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; }
+.nav-list a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
+.nav-list a:hover,
+.nav-list .current-menu-item > a { color: var(--sage); }
+
+.header-cta { display: flex; align-items: center; gap: 12px; }
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ===== Footer ===== */
+.site-footer { background: var(--sage-dark); color: #f3efe6; padding: 32px 0; text-align: center; }
+
+/* ===== Hero sementara (dirapikan di tahap berikutnya) ===== */
+.hero { padding: 90px 0; text-align: center; }
+
+/* ===== Mobile ===== */
+@media (max-width: 860px) {
+    .nav-toggle { display: inline-block; }
+    .main-nav {
+        display: none;
+        position: absolute;
+        left: 0; right: 0; top: 100%;
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 20px 20px;
+    }
+    .main-nav.is-open { display: block; }
+    .nav-list { flex-direction: column; gap: 14px; }
+    .header-cta .btn { padding: 9px 16px; font-size: .85rem; }
+}
+
+
+
+/* ===== Elemen umum ===== */
+.section { padding: 72px 0; }
+.section--alt { background: var(--paper); }
+.section-head { text-align: center; max-width: 620px; margin: 0 auto 40px; }
+.section-head p { color: var(--muted); margin: 0; }
+.center { text-align: center; margin-top: 36px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--sage); font-weight: 600; margin: 0 0 14px; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 520px; }
+.btn--sm { padding: 8px 20px; font-size: .88rem; }
+
+.grid { display: grid; gap: 24px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform .2s, border-color .2s;
+}
+.card h3 { font-size: 1.25rem; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.card--link:hover { transform: translateY(-3px); border-color: var(--sage); }
+
+.img-placeholder {
+    background: linear-gradient(135deg, var(--blush), #f3e3dc 55%, #dfe7da);
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 5;
+    width: 100%;
+}
+
+/* ===== Hero ===== */
+.hero { padding: 72px 0 88px; text-align: left; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-media img { border-radius: var(--radius); width: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+
+/* ===== Produk ===== */
+.product h3 { font-size: 1.15rem; margin: 14px 0 2px; }
+.price { color: var(--muted); margin: 0 0 12px; font-size: .95rem; }
+
+/* ===== Cara pesan ===== */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.steps li { text-align: center; }
+.steps h3 { font-size: 1.15rem; }
+.steps p { color: var(--muted); font-size: .95rem; margin: 0; }
+.step-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--blush); color: var(--ink);
+    font-family: var(--font-head); font-weight: 600; margin-bottom: 12px;
+}
+
+/* ===== CTA / kontak ===== */
+.cta { background: var(--blush); }
+.cta-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.cta-info { font-style: normal; line-height: 1.8; }
+
+@media (max-width: 860px) {
+    .hero-grid, .cta-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero { padding: 40px 0 56px; }
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 52px 0; }
+}
+@media (max-width: 520px) {
+    .grid-3, .grid-4, .steps { grid-template-columns: 1fr; }
+}
+
+
+
+/* ===== Blog ===== */
+.container--narrow { max-width: 760px; }
+.post-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.post-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.post-card-body { padding: 20px; }
+.post-card h2 { font-size: 1.25rem; margin: 0 0 8px; }
+.post-card h2 a { color: var(--ink); text-decoration: none; }
+.post-card h2 a:hover { color: var(--sage); }
+.post-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.post-meta { font-size: .8rem; color: var(--muted); margin: 0 0 8px !important; text-transform: uppercase; letter-spacing: .06em; }
+.post-meta a { color: var(--sage-dark); text-decoration: none; }
+
+.article-head { text-align: center; margin-bottom: 28px; }
+.article-cover { margin-bottom: 32px; }
+.article-cover img { width: 100%; border-radius: var(--radius); }
+
+.entry-content { font-size: 1.05rem; }
+.entry-content h2 { margin-top: 1.8em; font-size: 1.6rem; }
+.entry-content h3 { margin-top: 1.5em; font-size: 1.25rem; }
+.entry-content ul, .entry-content ol { padding-left: 1.4em; }
+.entry-content img { border-radius: var(--radius); }
+.entry-content blockquote { margin: 1.5em 0; padding: 4px 20px; border-left: 3px solid var(--blush); color: var(--muted); }
+
+.article-cta { margin-top: 48px; padding: 32px; background: var(--blush); border-radius: var(--radius); text-align: center; }
+.article-cta h2 { margin-top: 0; font-size: 1.5rem; }
+
+.navigation.pagination { margin-top: 40px; text-align: center; }
+.navigation.pagination .page-numbers { display: inline-block; padding: 8px 14px; margin: 0 2px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); }
+.navigation.pagination .current { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; }
