@@ -52,8 +52,6 @@ add_filter( 'wp_resource_hints', 'tn_resource_hints', 10, 2 );
 define( 'TN_ALAMAT', '[Alamat lengkap toko]' );
 define( 'TN_JAM', 'Setiap hari, 08.00 - 20.00 WIB' );
 
-
-// Artikel
 // Ukuran gambar kartu artikel
 add_image_size( 'kartu', 640, 400, true );
 

@@ -1,24 +1,29 @@
 <?php
 $momen = [
-    [ 'Ulang Tahun',  'Kejutan manis untuk orang tersayang.' ],
-    [ 'Wisuda',       'Rayakan kelulusan dengan buket cantik.' ],
-    [ 'Pernikahan',   'Rangkaian elegan untuk hari bahagia.' ],
-    [ 'Ucapan Duka',  'Turut berbela sungkawa dengan layak.' ],
+    [ 'Ulang Tahun',  'Rangkaian hangat dengan warna cerah untuk orang terdekat.' ],
+    [ 'Wisuda',       'Buket ringkas yang mudah dibawa saat foto kelulusan.' ],
+    [ 'Pernikahan',   'Papan ucapan, standing flower, atau hand bouquet bernuansa lembut.' ],
+    [ 'Ucapan Duka',  'Papan bunga dan standing flower bernuansa tenang untuk turut berbelasungkawa.' ],
 ];
 ?>
-<section class="section section--alt">
-    <div class="container">
-        <header class="section-head">
-            <h2>Pilih sesuai momen</h2>
-            <p>Bingung memilih? Mulai dari acaranya, kami bantu carikan yang pas.</p>
-        </header>
-        <div class="grid grid-4">
-            <?php foreach ( $momen as $m ) : ?>
-                <a class="card card--link" href="<?php echo esc_url( home_url( '/produk/' ) ); ?>">
-                    <h3><?php echo esc_html( $m[0] ); ?></h3>
-                    <p><?php echo esc_html( $m[1] ); ?></p>
-                </a>
-            <?php endforeach; ?>
+<section class="section" id="momen">
+    <div class="container split-layout">
+        <div class="section-intro">
+            <h2>Pilih berdasarkan acara</h2>
+            <p>Belum yakin model yang cocok? Pilih jenis acara di samping untuk langsung berdiskusi tentang warna dan anggaran lewat WhatsApp.</p>
         </div>
+        <ul class="momen-list">
+            <?php foreach ( $momen as $m ) : ?>
+                <li class="momen-item">
+                    <a class="momen-link" href="<?php echo esc_url( tn_wa_link( 'Halo Navara Florist, saya mencari rangkaian bunga untuk acara ' . $m[0] . '.' ) ); ?>" target="_blank" rel="noopener">
+                        <span>
+                            <span class="momen-title"><?php echo esc_html( $m[0] ); ?></span>
+                            <span class="momen-note"><?php echo esc_html( $m[1] ); ?></span>
+                        </span>
+                        <span class="momen-action">Tanya pilihan</span>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
     </div>
 </section>

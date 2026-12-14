@@ -35,7 +35,7 @@
 
         <div class="header-cta">
             <a class="btn" href="<?php echo esc_url( tn_wa_link() ); ?>" target="_blank" rel="noopener">Pesan via WhatsApp</a>
-            <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+            <button type="button" class="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
         </div>
 
     </div>
