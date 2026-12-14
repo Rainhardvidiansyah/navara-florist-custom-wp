@@ -1,0 +1,74 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+add_image_size( 'produk', 600, 750, true );
+
+function tn_register_produk() {
+    register_post_type( 'produk', [
+        'labels' => [
+            'name'          => 'Produk',
+            'singular_name' => 'Produk',
+            'add_new'       => 'Tambah Produk',
+            'add_new_item'  => 'Tambah Produk Baru',
+            'edit_item'     => 'Edit Produk',
+            'all_items'     => 'Semua Produk',
+            'menu_name'     => 'Produk',
+        ],
+        'public'        => true,
+        'has_archive'   => false,
+        'rewrite'       => [ 'slug' => 'produk', 'with_front' => false ],
+        'menu_icon'     => 'dashicons-heart',
+        'menu_position' => 5,
+        'supports'      => [ 'title', 'editor', 'thumbnail', 'excerpt' ],
+        'show_in_rest'  => true,
+    ] );
+
+    register_taxonomy( 'kategori-produk', 'produk', [
+        'labels' => [
+            'name'          => 'Kategori Produk',
+            'singular_name' => 'Kategori Produk',
+        ],
+        'hierarchical'      => true,
+        'public'            => true,
+        'rewrite'           => [ 'slug' => 'kategori', 'with_front' => false ],
+        'show_admin_column' => true,
+        'show_in_rest'      => true,
+    ] );
+}
+add_action( 'init', 'tn_register_produk' );
+
+// Kotak isian harga di editor produk
+function tn_produk_metabox() {
+    add_meta_box( 'tn_harga', 'Harga', 'tn_harga_render', 'produk', 'side' );
+}
+add_action( 'add_meta_boxes', 'tn_produk_metabox' );
+
+function tn_harga_render( $post ) {
+    wp_nonce_field( 'tn_harga_save', 'tn_harga_nonce' );
+    $harga = get_post_meta( $post->ID, '_tn_harga', true );
+    echo '<p><label for="tn_harga">Harga mulai dari (Rp, angka saja)</label></p>';
+    echo '<input type="number" min="0" step="1000" id="tn_harga" name="tn_harga" value="' . esc_attr( $harga ) . '" style="width:100%">';
+}
+
+function tn_harga_save( $post_id ) {
+    if ( ! isset( $_POST['tn_harga_nonce'] ) ||
+         ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['tn_harga_nonce'] ) ), 'tn_harga_save' ) ) {
+        return;
+    }
+    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
+    if ( ! current_user_can( 'edit_post', $post_id ) ) return;
+
+    $harga = isset( $_POST['tn_harga'] ) ? absint( $_POST['tn_harga'] ) : 0;
+    if ( $harga ) {
+        update_post_meta( $post_id, '_tn_harga', $harga );
+    } else {
+        delete_post_meta( $post_id, '_tn_harga' );
+    }
+}
+add_action( 'save_post_produk', 'tn_harga_save' );
+
+// Teks harga untuk ditampilkan
+function tn_harga_tampil( $post_id = null ) {
+    $harga = get_post_meta( $post_id ? $post_id : get_the_ID(), '_tn_harga', true );
+    return $harga ? 'Mulai Rp ' . number_format( (int) $harga, 0, ',', '.' ) : 'Tanya harga via WhatsApp';
+}

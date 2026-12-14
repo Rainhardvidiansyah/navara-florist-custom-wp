@@ -494,3 +494,19 @@ h2 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); }
 .navigation.pagination { margin-top: 40px; text-align: center; }
 .navigation.pagination .page-numbers { display: inline-block; min-width: 44px; min-height: 44px; padding: 8px 14px; margin: 0 2px; border: 1px solid var(--border-ui); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
 .navigation.pagination .current { background: var(--sage-dark); border-color: var(--sage-dark); color: var(--paper); }
+
+
+/* ===== Katalog produk ===== */
+.product img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.product h3 a { color: var(--ink); text-decoration: none; }
+.product h3 a:hover { color: var(--sage); }
+
+.filter { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; }
+.chip { padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: .9rem; }
+.chip:hover { border-color: var(--sage); }
+.chip.is-active { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; }
+
+.product-single { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.product-single-media img { width: 100%; border-radius: var(--radius); }
+.price--lg { font-size: 1.3rem; color: var(--sage-dark); font-weight: 600; }
+@media (max-width: 860px) { .product-single { grid-template-columns: 1fr; gap: 24px; } }

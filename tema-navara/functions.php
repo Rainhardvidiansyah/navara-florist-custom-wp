@@ -58,3 +58,7 @@ add_image_size( 'kartu', 640, 400, true );
 // Ringkasan lebih pendek
 add_filter( 'excerpt_length', function () { return 24; } );
 add_filter( 'excerpt_more', function () { return '…'; } );
+
+
+//inc/product.php
+require_once get_template_directory() . '/inc/produk.php';
