@@ -1,22 +1,14 @@
-<section class="cta" id="kontak">
+<section class="section cta">
     <div class="container cta-grid">
         <div>
-            <h2>Butuh rangkaian untuk hari ini atau akhir pekan?</h2>
-            <p class="cta-lead">Sampaikan acara, kisaran anggaran, dan alamat antar Anda. Kami bantu pilihkan bunga yang tersedia hari ini.</p>
-            <a class="btn btn--light" href="<?php echo esc_url( tn_wa_link() ); ?>" target="_blank" rel="noopener">Chat via WhatsApp</a>
+            <h2>Siap merangkai bunga untuk Anda</h2>
+            <p>Ceritakan kebutuhan Anda, kami bantu dari memilih sampai mengirim.</p>
+            <a class="btn" href="<?php echo esc_url( tn_wa_link() ); ?>" target="_blank" rel="noopener">Chat via WhatsApp</a>
         </div>
-        <address class="cta-info">
-            <strong class="cta-brand">Navara Florist</strong>
-            <dl class="cta-details">
-                <div>
-                    <dt>Alamat toko</dt>
-                    <dd><?php echo esc_html( TN_ALAMAT ); ?></dd>
-                </div>
-                <div>
-                    <dt>Jam operasional</dt>
-                    <dd><?php echo esc_html( TN_JAM ); ?></dd>
-                </div>
-            </dl>
-        </address>
+        <div class="cta-info">
+            <strong>Pesan lewat WhatsApp</strong><br>
+            <a href="<?php echo esc_url( tn_wa_link() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( TN_WA_TAMPIL ); ?></a><br>
+            <?php echo esc_html( TN_JAM ); ?>
+        </div>
     </div>
 </section>

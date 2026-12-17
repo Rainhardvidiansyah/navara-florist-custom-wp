@@ -571,3 +571,33 @@ h2 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); }
 @media (max-width: 780px) {
     .product-single { grid-template-columns: 1fr; gap: 24px; }
 }
+
+
+/* inc/product.php */
+/* ===== Produk per kategori + carousel ===== */
+.kategori { scroll-margin-top: 90px; }
+.kategori-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.kategori-head h2 { margin: 0; }
+.kategori-desc { color: var(--muted); max-width: 640px; margin: 0 0 20px; }
+
+.carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 14px;
+    scrollbar-width: thin;
+}
+.carousel-item { flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; min-width: 0; }
+
+.carousel-nav { display: flex; gap: 8px; }
+.carousel-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--paper);
+    font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--ink);
+}
+.carousel-btn:hover { border-color: var(--sage); }
+
+@media (max-width: 860px) { .carousel-item { flex-basis: calc((100% - 20px) / 2.2); } }
+@media (max-width: 520px) { .carousel-item { flex-basis: 72%; } }
+/* inc/product.php */

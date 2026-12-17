@@ -52,3 +52,15 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
+
+document.querySelectorAll('.kategori').forEach(function (blok) {
+    var track = blok.querySelector('.carousel');
+    if (!track) return;
+    blok.querySelectorAll('.carousel-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var arah = parseInt(btn.dataset.dir, 10);
+            track.scrollBy({ left: arah * track.clientWidth * 0.85, behavior: 'smooth' });
+        });
+    });
+});

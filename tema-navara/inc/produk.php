@@ -72,3 +72,23 @@ function tn_harga_tampil( $post_id = null ) {
     $harga = get_post_meta( $post_id ? $post_id : get_the_ID(), '_tn_harga', true );
     return $harga ? 'Mulai Rp ' . number_format( (int) $harga, 0, ',', '.' ) : 'Tanya harga via WhatsApp';
 }
+
+// Urutan kategori sesuai arahan klien (bunga papan paling depan)
+function tn_kategori_berurutan() {
+    $urutan = [ 'bunga-papan', 'bunga-meja', 'standing-flower', 'bloom-box', 'papan-akrilik', 'bouquet' ];
+
+    $cats = get_terms( [ 'taxonomy' => 'kategori-produk', 'hide_empty' => false ] );
+    if ( is_wp_error( $cats ) ) {
+        return [];
+    }
+
+    usort( $cats, function ( $a, $b ) use ( $urutan ) {
+        $pa = array_search( $a->slug, $urutan, true );
+        $pb = array_search( $b->slug, $urutan, true );
+        $pa = ( false === $pa ) ? 99 : $pa;
+        $pb = ( false === $pb ) ? 99 : $pb;
+        return $pa <=> $pb;
+    } );
+
+    return $cats;
+}

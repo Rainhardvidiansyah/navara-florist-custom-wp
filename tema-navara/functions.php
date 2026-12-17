@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 // Nomor WhatsApp toko (ganti dengan nomor asli)
-define( 'TN_WA_NUMBER', '62XXXXXXXXXX' );
+define( 'TN_WA_NUMBER', '6282337484353' );
 
 function tn_wa_link( $pesan = 'Halo Navara Florist, saya ingin memesan bunga.' ) {
     return 'https://wa.me/' . TN_WA_NUMBER . '?text=' . rawurlencode( $pesan );
@@ -49,8 +49,13 @@ add_filter( 'wp_resource_hints', 'tn_resource_hints', 10, 2 );
 
 
 // Data toko (ganti dengan data asli)
-define( 'TN_ALAMAT', '[Alamat lengkap toko]' );
-define( 'TN_JAM', 'Setiap hari, 08.00 - 20.00 WIB' );
+// Nomor WhatsApp toko (format internasional, tanpa + dan spasi)
+define( 'TN_WA_NUMBER', '6282337484353' );
+define( 'TN_WA_TAMPIL', '0823-3748-4353' );
+define( 'TN_JAM', 'Buka 24 jam, setiap hari' );
+//akhir data toko
+
+
 
 // Ukuran gambar kartu artikel
 add_image_size( 'kartu', 640, 400, true );
