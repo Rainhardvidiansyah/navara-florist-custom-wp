@@ -1,7 +1,7 @@
 <?php
 $hero_candidates = [
-    '/assets/images/hero.jpg',
-    '/assets/img/hero.jpg',
+    '/assets/img/ini-baru.jpeg',
+    '/assets/img/ini-baru.jpeg',
 ];
 $hero_file = '';
 $hero_url  = '';
