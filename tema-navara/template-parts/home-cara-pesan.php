@@ -1,9 +1,9 @@
 <?php
 $langkah = [
-    [ 'Pilih rangkaian',   'Tentukan model dari pilihan di atas atau sampaikan referensi warna yang Anda inginkan.' ],
-    [ 'Kirim detail via WhatsApp', 'Tuliskan nama penerima, alamat tujuan, kartu ucapan, dan waktu pengiriman.' ],
-    [ 'Konfirmasi pesanan', 'Kami informasikan harga final, ketersediaan bunga hari itu, dan jadwal kirim.' ],
-    [ 'Dirangkai dan dikirim', 'Bunga dirangkai setelah dikonfirmasi lalu diantar langsung ke alamat tujuan.' ],
+    [ 'Pilih produk',  'Lihat katalog dan tentukan jenis rangkaian yang Anda butuhkan.' ],
+    [ 'Chat WhatsApp', 'Kirim produk pilihan, tulisan ucapan, alamat tujuan, dan jadwal kirim.' ],
+    [ 'Konfirmasi',    'Kami konfirmasi harga, ketersediaan, dan jadwal pengiriman.' ],
+    [ 'Bunga dikirim', 'Rangkaian dikirim ke alamat tujuan sesuai jadwal yang disepakati.' ],
 ];
 ?>
 <section class="section section--sand" id="cara-pesan">
