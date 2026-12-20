@@ -601,3 +601,28 @@ h2 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); }
 @media (max-width: 860px) { .carousel-item { flex-basis: calc((100% - 20px) / 2.2); } }
 @media (max-width: 520px) { .carousel-item { flex-basis: 72%; } }
 /* inc/product.php */
+
+
+
+/* ===== Kartu kategori beranda ===== */
+.card { position: relative; }
+.badge {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--blush); color: var(--ink);
+    font-size: .72rem; font-weight: 600; letter-spacing: .04em;
+    padding: 4px 10px; border-radius: 999px;
+}
+
+
+
+/* ===== Kartu kategori dengan gambar ===== */
+.card--kategori { padding: 0; overflow: hidden; }
+.kategori-img img,
+.kategori-img .img-placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+}
+.kategori-body { padding: 18px 20px 22px; }

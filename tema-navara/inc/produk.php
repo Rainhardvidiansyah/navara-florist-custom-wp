@@ -92,3 +92,43 @@ function tn_kategori_berurutan() {
 
     return $cats;
 }
+
+// Gambar kategori: 1) file di assets/img, 2) foto produk terbaru, 3) placeholder
+function tn_gambar_kategori( $term_id, $alt = '' ) {
+    $term = get_term( $term_id, 'kategori-produk' );
+
+    // 1) Foto pilihan di assets/img
+    if ( $term && ! is_wp_error( $term ) ) {
+        foreach ( [ 'webp', 'jpg', 'jpeg', 'png' ] as $ext ) {
+            $nama = 'kategori-' . $term->slug . '.' . $ext;
+            if ( file_exists( get_template_directory() . '/assets/img/' . $nama ) ) {
+                return '<img src="' . esc_url( get_template_directory_uri() . '/assets/img/' . $nama ) . '" alt="' . esc_attr( $alt ) . '" width="800" height="800" loading="lazy">';
+            }
+        }
+    }
+
+    // 2) Cadangan: foto produk terbaru di kategori itu
+    $q = new WP_Query( [
+        'post_type'      => 'produk',
+        'posts_per_page' => 1,
+        'no_found_rows'  => true,
+        'meta_query'     => [ [ 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ] ],
+        'tax_query'      => [ [
+            'taxonomy' => 'kategori-produk',
+            'field'    => 'term_id',
+            'terms'    => $term_id,
+        ] ],
+    ] );
+
+    $html = '';
+    if ( $q->have_posts() ) {
+        $q->the_post();
+        $html = get_the_post_thumbnail( get_the_ID(), 'produk', [
+            'alt'     => $alt,
+            'loading' => 'lazy',
+        ] );
+    }
+    wp_reset_postdata();
+
+    return $html; // kosong = home-kategori.php memakai placeholder
+}
