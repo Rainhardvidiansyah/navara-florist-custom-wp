@@ -67,3 +67,7 @@ add_filter( 'excerpt_more', function () { return '…'; } );
 
 //inc/product.php
 require_once get_template_directory() . '/inc/produk.php';
+
+
+//inc/testimoni.php
+require_once get_template_directory() . '/inc/testimoni.php';

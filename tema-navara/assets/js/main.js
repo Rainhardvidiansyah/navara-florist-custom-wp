@@ -64,3 +64,49 @@ document.querySelectorAll('.kategori').forEach(function (blok) {
         });
     });
 });
+
+
+(function () {
+    var overlay, pemicu;
+
+    function tutup() {
+        if (!overlay) return;
+        overlay.classList.remove('is-open');
+        document.body.classList.remove('no-scroll');
+        if (pemicu) pemicu.focus();
+    }
+
+    function buka(src, alt) {
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.className = 'lightbox';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.setAttribute('aria-label', 'Testimoni pelanggan');
+            overlay.innerHTML = '<button type="button" class="lightbox-close" aria-label="Tutup">&times;</button><img alt="">';
+            document.body.appendChild(overlay);
+
+            overlay.addEventListener('click', function (e) {
+                if (e.target.tagName !== 'IMG') tutup();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') tutup();
+            });
+        }
+        var img = overlay.querySelector('img');
+        img.src = src;
+        img.alt = alt || '';
+        overlay.scrollTop = 0;
+        overlay.classList.add('is-open');
+        document.body.classList.add('no-scroll');
+        overlay.querySelector('.lightbox-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tombol = e.target.closest('.testi-shot');
+        if (!tombol) return;
+        pemicu = tombol;
+        var gambar = tombol.querySelector('img');
+        buka(tombol.dataset.full, gambar ? gambar.alt : '');
+    });
+})();
