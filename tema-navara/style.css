@@ -772,3 +772,48 @@ body.no-scroll { overflow: hidden; }
 
 @media (max-width: 1000px) { .koleksi-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 520px)  { .koleksi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+
+/* ===== Dropdown menu Produk ===== */
+.nav-list > li { position: relative; padding: 22px 0; }
+.nav-list .menu-item-has-children > a::after { content: "▾"; font-size: .7em; margin-left: 6px; }
+.nav-list .sub-menu {
+    list-style: none; margin: 0; padding: 8px 0;
+    position: absolute; top: 100%; left: -14px; min-width: 240px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 28px rgba(43, 42, 39, .1);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity .15s, transform .15s, visibility .15s;
+    z-index: 60;
+}
+.nav-list li:hover > .sub-menu,
+.nav-list li:focus-within > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-list .sub-menu a { display: block; padding: 9px 18px; white-space: nowrap; }
+.nav-list .sub-menu a:hover { background: var(--cream); color: var(--sage-dark); }
+
+/* ===== Halaman kategori ===== */
+.breadcrumb { font-size: .85rem; color: var(--muted); margin-bottom: 20px; }
+.breadcrumb a { color: var(--sage-dark); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.kategori-intro { color: var(--muted); }
+.kategori-intro p { margin: 0 0 .8em; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.carousel-nav { align-items: center; }
+.kategori-all { font-size: .9rem; margin-right: 10px; color: var(--sage-dark); text-decoration: none; font-weight: 600; }
+.kategori-all:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    /* menu mobile: submenu selalu terbuka, di bawah "Produk" */
+    .nav-list > li { padding: 0; }
+    .nav-list .menu-item-has-children > a::after { content: none; }
+    .nav-list .sub-menu {
+        position: static; min-width: 0; padding: 4px 0 0 14px;
+        background: transparent; border: 0; box-shadow: none;
+        opacity: 1; visibility: visible; transform: none;
+    }
+    .nav-list .sub-menu a { padding: 6px 0; font-size: .9rem; color: var(--muted); }
+}
+@media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }

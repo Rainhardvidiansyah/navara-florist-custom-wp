@@ -26,7 +26,7 @@ if ( $kategori ) :
 
         <div class="koleksi-grid">
             <?php foreach ( $kategori as $i => $c ) : ?>
-                <a class="koleksi-card" href="<?php echo esc_url( home_url( '/produk/#' . $c->slug ) ); ?>">
+                <a class="koleksi-card" href="<?php echo esc_url( get_term_link( $c ) ); ?>">
                     <?php if ( 0 === $i ) : ?>
                         <span class="badge">Paling dicari</span>
                     <?php endif; ?>

@@ -132,3 +132,75 @@ function tn_gambar_kategori( $term_id, $alt = '' ) {
 
     return $html; // kosong = home-kategori.php memakai placeholder
 }
+
+
+// Halaman kategori: 12 produk per halaman
+add_action( 'pre_get_posts', function ( $q ) {
+    if ( ! is_admin() && $q->is_main_query() && $q->is_tax( 'kategori-produk' ) ) {
+        $q->set( 'posts_per_page', 12 );
+    }
+} );
+
+// Kategori kosong jangan diindeks Google (konten tipis)
+add_filter( 'wp_robots', function ( $robots ) {
+    global $wp_query;
+    if ( is_tax( 'kategori-produk' ) && 0 === (int) $wp_query->found_posts ) {
+        $robots['noindex'] = true;
+    }
+    return $robots;
+} );
+
+// Dropdown: kategori otomatis jadi submenu "Produk" di Menu Utama
+add_filter( 'wp_nav_menu_objects', function ( $items, $args ) {
+    if ( empty( $args->theme_location ) || 'utama' !== $args->theme_location ) {
+        return $items;
+    }
+
+    $induk = null;
+    foreach ( $items as $item ) {
+        if ( 'page' === $item->object && 'produk' === get_post_field( 'post_name', $item->object_id ) ) {
+            $induk = $item;
+            break;
+        }
+    }
+    if ( ! $induk ) {
+        return $items;
+    }
+
+    $anak = 0;
+    foreach ( tn_kategori_berurutan() as $i => $c ) {
+        if ( (int) $c->count < 1 ) {
+            continue; // lewati kategori yang belum punya produk
+        }
+        $url = get_term_link( $c );
+        if ( is_wp_error( $url ) ) {
+            continue;
+        }
+
+        $child                    = new stdClass();
+        $child->ID                = 900000 + (int) $c->term_id;
+        $child->db_id             = $child->ID;
+        $child->menu_item_parent  = $induk->ID;
+        $child->menu_order        = 1000 + $i;
+        $child->title             = $c->name;
+        $child->url               = $url;
+        $child->type              = 'taxonomy';
+        $child->object            = 'kategori-produk';
+        $child->object_id         = $c->term_id;
+        $child->target            = '';
+        $child->attr_title        = '';
+        $child->description       = '';
+        $child->xfn               = '';
+        $child->classes           = [ 'menu-item', 'menu-item-type-taxonomy' ];
+        $child->current           = is_tax( 'kategori-produk', $c->term_id );
+        $child->current_item_parent   = false;
+        $child->current_item_ancestor = false;
+        $items[] = $child;
+        $anak++;
+    }
+
+    if ( $anak ) {
+        $induk->classes[] = 'menu-item-has-children';
+    }
+    return $items;
+}, 10, 2 );

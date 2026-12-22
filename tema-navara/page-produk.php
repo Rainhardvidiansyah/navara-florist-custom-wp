@@ -44,8 +44,9 @@ foreach ( tn_kategori_berurutan() as $c ) {
                 <div class="kategori-head">
                     <h2><?php echo esc_html( $c->name ); ?></h2>
                     <div class="carousel-nav">
-                        <button type="button" class="carousel-btn" data-dir="-1" aria-label="Geser ke kiri">‹</button>
-                        <button type="button" class="carousel-btn" data-dir="1" aria-label="Geser ke kanan">›</button>
+                    <a class="kategori-all" href="<?php echo esc_url( get_term_link( $c ) ); ?>">Lihat semua →</a>
+                    <button type="button" class="carousel-btn" data-dir="-1" aria-label="Geser ke kiri">‹</button>
+                    <button type="button" class="carousel-btn" data-dir="1" aria-label="Geser ke kanan">›</button>
                     </div>
                 </div>
 
