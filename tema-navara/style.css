@@ -841,3 +841,43 @@ body.no-scroll { overflow: hidden; }
 }
 .filter .chip:hover { border-color: var(--sage); color: var(--sage-dark); }
 .filter .chip.is-active { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; }
+
+
+/* ===== Kenapa harus Navara (kiri: teks, kanan: kotak 2x2) ===== */
+.section.alasan { background: var(--sage-dark); color: #f3efe6; }
+.alasan-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: center; }
+
+/* .alasan-intro .eyebrow { color: var(--blush); } */
+.alasan-intro h2 { color: #ffffff; margin-bottom: .5em; }
+.alasan-intro p { color: #d9e0d3; max-width: 440px; margin: 0; }
+.alasan-intro .eyebrow { margin-bottom: 14px; }
+
+.alasan-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+}
+.alasan-item { padding: 28px 26px; border-bottom: 1px solid var(--line); }
+.alasan-item:nth-child(odd) { border-right: 1px solid var(--line); }
+.alasan-item:nth-last-child(-n+2) { border-bottom: 0; }
+.alasan-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin-bottom: 12px;
+    border-radius: 14px; background: var(--blush); color: var(--sage-dark);
+}
+.alasan-item h3 { margin: 0 0 4px; font-size: 1.1rem; color: var(--ink); }
+.alasan-item p { margin: 0; font-size: .93rem; color: var(--muted); }
+
+@media (max-width: 860px) {
+    .alasan-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 520px) {
+    .alasan-box { grid-template-columns: 1fr; }
+    .alasan-item:nth-child(odd) { border-right: 0; }
+    .alasan-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .alasan-item:last-child { border-bottom: 0; }
+}
