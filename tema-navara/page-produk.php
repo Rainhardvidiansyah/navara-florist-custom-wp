@@ -30,7 +30,7 @@ foreach ( tn_kategori_berurutan() as $c ) {
         <?php if ( $blok ) : ?>
             <nav class="filter" aria-label="Lompat ke kategori">
                 <?php foreach ( $blok as $b ) : ?>
-                    <a class="chip" href="#<?php echo esc_attr( $b[0]->slug ); ?>"><?php echo esc_html( $b[0]->name ); ?></a>
+                   <a class="chip" href="<?php echo esc_url( get_term_link( $b[0] ) ); ?>"><?php echo esc_html( $b[0]->name ); ?></a>
                 <?php endforeach; ?>
             </nav>
         <?php endif; ?>

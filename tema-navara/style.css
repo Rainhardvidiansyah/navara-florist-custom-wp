@@ -817,3 +817,27 @@ body.no-scroll { overflow: hidden; }
     .nav-list .sub-menu a { padding: 6px 0; font-size: .9rem; color: var(--muted); }
 }
 @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
+
+
+/* ===== Tombol kategori di halaman Produk ===== */
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 56px;
+}
+.filter .chip {
+    display: inline-block;
+    padding: 9px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: .92rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+}
+.filter .chip:hover { border-color: var(--sage); color: var(--sage-dark); }
+.filter .chip.is-active { background: var(--sage-dark); border-color: var(--sage-dark); color: #fff; }
