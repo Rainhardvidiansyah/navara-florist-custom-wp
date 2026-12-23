@@ -110,3 +110,38 @@ document.querySelectorAll('.kategori').forEach(function (blok) {
         buka(tombol.dataset.full, gambar ? gambar.alt : '');
     });
 })();
+
+
+(function () {
+    var daftar = document.querySelectorAll('.nav-list .menu-item-has-children');
+    if (!daftar.length) return;
+
+    daftar.forEach(function (li) {
+        var link = li.querySelector(':scope > a');
+        if (!link) return;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sub-toggle';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Buka pilihan ' + link.textContent.trim());
+        link.after(btn);
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var terbuka = li.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', terbuka ? 'true' : 'false');
+        });
+    });
+
+    // Ketuk di luar menu: tutup submenu
+    document.addEventListener('click', function (e) {
+        document.querySelectorAll('.nav-list .is-open').forEach(function (li) {
+            if (!li.contains(e.target)) {
+                li.classList.remove('is-open');
+                var b = li.querySelector('.sub-toggle');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+})();

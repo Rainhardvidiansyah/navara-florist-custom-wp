@@ -881,3 +881,56 @@ body.no-scroll { overflow: hidden; }
     .alasan-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
     .alasan-item:last-child { border-bottom: 0; }
 }
+
+
+/* ===== Submenu di layar sentuh dan ponsel ===== */
+.sub-toggle { display: none; }
+
+@media (hover: none), (max-width: 860px) {
+    .nav-list .menu-item-has-children { display: flex; align-items: center; flex-wrap: wrap; }
+    .nav-list .menu-item-has-children > a::after { content: none; }
+
+    .sub-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        color: var(--ink);
+    }
+    .sub-toggle::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        margin-top: -4px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform .2s;
+    }
+    .nav-list li.is-open > .sub-toggle::before { transform: rotate(-135deg); margin-top: 4px; }
+
+    /* hover yang "menempel" di layar sentuh dimatikan; submenu hanya buka lewat panah */
+    .nav-list li:hover > .sub-menu,
+    .nav-list li:focus-within > .sub-menu { opacity: 0; visibility: hidden; }
+    .nav-list li.is-open > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+}
+
+@media (max-width: 860px) {
+    .nav-list .menu-item-has-children > a { flex: 1 1 auto; padding: 8px 0; }
+    .nav-list .sub-menu {
+        display: none;
+        position: static;
+        flex: 0 0 100%;
+        min-width: 0;
+        padding: 0 0 6px 14px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+    .nav-list li.is-open > .sub-menu { display: block; opacity: 1; visibility: visible; }
+    .nav-list .sub-menu a { padding: 8px 0; font-size: .92rem; color: var(--muted); }
+}
