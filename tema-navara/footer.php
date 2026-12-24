@@ -79,13 +79,19 @@ $privasi         = get_privacy_policy_url();
     </div>
 
     <div class="footer-bottom">
-        <div class="container footer-bottom-inner">
-            <p>&copy; <?php echo esc_html( date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. Hak cipta dilindungi.</p>
+    <div class="container footer-bottom-inner">
+        <p class="footer-copy">
+            &copy; <?php echo esc_html( date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. Hak cipta dilindungi.
             <?php if ( $privasi ) : ?>
+                <span aria-hidden="true">·</span>
                 <a href="<?php echo esc_url( $privasi ); ?>">Kebijakan Privasi</a>
             <?php endif; ?>
-        </div>
+        </p>
+        <p class="footer-credit">
+        Made by <a href="https://virtuedigitalagency.com/" target="_blank" rel="noopener noreferrer">Virtue Digital Agency</a>
+        </p>
     </div>
+</div>
 </footer>
 
 <?php wp_footer(); ?>
