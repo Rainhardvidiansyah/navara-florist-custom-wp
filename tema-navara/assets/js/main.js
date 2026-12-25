@@ -145,3 +145,32 @@ document.querySelectorAll('.kategori').forEach(function (blok) {
         });
     });
 })();
+
+
+
+(function () {
+    var root = document.documentElement;
+    if (!document.body.classList.contains('home')) return;
+
+    var bagian = document.querySelectorAll('main > section:not(.hero)');
+    if (!bagian.length) return;
+
+    var kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || kurangiGerak) {
+        bagian.forEach(function (s) { s.classList.add('is-visible'); });
+        root.classList.add('reveal-ready');
+        return;
+    }
+
+    var pengamat = new IntersectionObserver(function (daftar) {
+        daftar.forEach(function (d) {
+            if (d.isIntersecting) {
+                d.target.classList.add('is-visible');
+                pengamat.unobserve(d.target);
+            }
+        });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+
+    bagian.forEach(function (s) { pengamat.observe(s); });
+    root.classList.add('reveal-ready');
+})();

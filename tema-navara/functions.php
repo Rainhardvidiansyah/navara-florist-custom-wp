@@ -91,3 +91,18 @@ function tn_footer_menu_fallback() {
 
 
 require_once get_template_directory() . '/inc/kategori-konten.php';
+
+
+// Pengaman animasi scroll: kalau JS gagal, semua bagian ditampilkan
+add_action( 'wp_head', function () {
+    ?>
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function () {
+    if (!document.documentElement.classList.contains('reveal-ready')) {
+        document.documentElement.classList.add('reveal-off');
+    }
+}, 3000);
+</script>
+    <?php
+}, 1 );

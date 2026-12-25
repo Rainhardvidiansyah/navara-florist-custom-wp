@@ -1064,3 +1064,23 @@ footer.site-footer a.footer-wa:focus-visible {
     .kat-artikel { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; padding-top: 40px; }
     .kat-artikel-foto { position: static; }
 }
+
+
+
+/* ===== Muncul saat di-scroll (beranda) ===== */
+html.js body.home main > section:not(.hero) {
+    transition: opacity .7s ease, transform .7s ease;
+}
+html.js body.home main > section:not(.hero):not(.is-visible) {
+    opacity: 0;
+    transform: translateY(26px);
+}
+
+/* Pengaman dan preferensi pengguna */
+html.reveal-off body.home main > section { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    html.js body.home main > section:not(.hero) { opacity: 1 !important; transform: none !important; transition: none; }
+}
+@media print {
+    html.js body.home main > section { opacity: 1 !important; transform: none !important; }
+}
