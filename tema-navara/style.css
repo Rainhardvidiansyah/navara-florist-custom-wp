@@ -1040,3 +1040,27 @@ footer.site-footer a.footer-wa:focus-visible {
 .footer-kontak .footer-phone { margin: 18px 0 4px; }
 .footer-kontak .footer-jam { margin: 0; display: flex; align-items: center; gap: 8px; }
 .footer-jam .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #7ddc8f; }
+
+
+/* ===== Foto + artikel di halaman kategori ===== */
+.kat-artikel {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 44px;
+    align-items: start;
+    margin: 72px 0 8px;
+    padding-top: 56px;
+    border-top: 1px solid var(--line);
+}
+.kat-artikel--tanpa-foto { grid-template-columns: 1fr; max-width: 760px; margin-left: auto; margin-right: auto; }
+.kat-artikel-foto { position: sticky; top: 100px; }
+.kat-artikel-foto img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
+.kat-artikel-teks > :first-child { margin-top: 0; }
+.kat-artikel-teks h2 { font-size: 1.55rem; }
+.kat-artikel-teks ul { padding-left: 1.2em; }
+.kat-artikel-teks li { margin-bottom: .5em; }
+
+@media (max-width: 860px) {
+    .kat-artikel { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; padding-top: 40px; }
+    .kat-artikel-foto { position: static; }
+}

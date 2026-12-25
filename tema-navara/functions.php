@@ -88,3 +88,6 @@ function tn_footer_menu_fallback() {
     }
     echo '</ul>';
 }
+
+
+require_once get_template_directory() . '/inc/kategori-konten.php';

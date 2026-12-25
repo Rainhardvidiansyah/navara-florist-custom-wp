@@ -49,6 +49,28 @@ $semua = tn_kategori_berurutan();
             <p class="center">Produk di kategori ini belum tersedia. Hubungi kami lewat WhatsApp untuk pilihan terbaru.</p>
         <?php endif; ?>
 
+        <?php
+        // Foto + artikel kategori (diisi di dashboard: Produk → Kategori Produk → Edit)
+        $foto_id = (int) get_term_meta( $term->term_id, '_tn_foto', true );
+        $artikel = get_term_meta( $term->term_id, '_tn_artikel', true );
+
+        // Hanya di halaman pertama, supaya teks tidak terulang di halaman 2 dan seterusnya
+        if ( ! is_paged() && ( $artikel || $foto_id ) ) :
+        ?>
+        <section class="kat-artikel<?php echo $foto_id ? '' : ' kat-artikel--tanpa-foto'; ?>">
+            <?php if ( $foto_id ) : ?>
+                <div class="kat-artikel-foto">
+                    <?php echo wp_get_attachment_image( $foto_id, 'large', false, [ 'loading' => 'lazy' ] ); // phpcs:ignore WordPress.Security.EscapeOutput -- HTML gambar dari WordPress ?>
+                </div>
+            <?php endif; ?>
+            <?php if ( $artikel ) : ?>
+                <div class="kat-artikel-teks entry-content">
+                    <?php echo wp_kses_post( wpautop( $artikel ) ); ?>
+                </div>
+            <?php endif; ?>
+        </section>
+        <?php endif; ?>
+
         <aside class="article-cta">
             <h2>Tidak menemukan yang Anda cari?</h2>
             <p>Kami bisa merangkai desain khusus sesuai kebutuhan Anda.</p>
